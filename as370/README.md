@@ -23,7 +23,7 @@ make test                       # IFOX00 byte-identity + operand regressions (te
 sh ../ld370/tests/run.sh        # the ld370 regression also drives as370 over the fixtures
 ```
 
-`make test` reads the PDP macros (`PDPTOP`/`PDPPRLG`/`PDPEPIL`) and the sysmac
+`make test` needs `python3` on the PATH and reads the PDP macros (`PDPTOP`/`PDPPRLG`/`PDPEPIL`) and the sysmac
 mirror from a libc370 checkout beside cc370 (`../../libc370`; override with
 `LIBC370=/path`). Use libc370 tag `v2.0.0`, the one this cc370 builds against:
 without it, or with libc370 `main`, `sample2`/`7`/`8`/`9` and `dcb` report
