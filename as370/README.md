@@ -15,12 +15,20 @@ test program with the expected result). "Byte-identical" means the ESD/TXT/RLD
 content; the END card's translator IDR is IFOX-specific and intentionally not
 reproduced.
 
-Build & validate:
+Build & validate (from this `as370/` directory):
 
 ```sh
-gcc -O2 -Wall -Wextra -Werror -o as370 as370.c
+make                            # -> ./as370 (src/as370.c + ../common/src/*.c)
+make test                       # IFOX00 byte-identity + operand regressions (tests/run.sh)
 sh ../ld370/tests/run.sh        # the ld370 regression also drives as370 over the fixtures
 ```
+
+`make test` reads the PDP macros (`PDPTOP`/`PDPPRLG`/`PDPEPIL`) and the sysmac
+mirror from a libc370 checkout beside cc370 (`../../libc370`; override with
+`LIBC370=/path`). Use libc370 tag `v2.0.0`, the one this cc370 builds against:
+without it, or with libc370 `main`, `sample2`/`7`/`8`/`9` and `dcb` report
+`ASSEMBLE FAILED`. From the repo root, `make tools` builds as370 with the other
+tools and `make test` runs every host-side suite.
 
 `as370 -v` → `as370 V1.0 - <build date>`; `as370 --help` for the CLI (z/OS-`as`
 aligned). Macro search path via `-I dir` (repeatable: libc370 maclib + sysmac +
